@@ -26,10 +26,8 @@ export const TAX_CONFIG = {
   prefecturalInhabitantTaxRate: 0.01,
   /** 市町村民税 法人税割 標準税率 6.0% */
   municipalInhabitantTaxRate: 0.06,
-  /** 法人住民税 法人税割合計 = 7.0% */
-  get inhabitantTaxRate() {
-    return this.prefecturalInhabitantTaxRate + this.municipalInhabitantTaxRate;
-  },
+  /** 法人住民税 法人税割合計 = 7.0%（浮動小数点誤差回避のため直接指定） */
+  inhabitantTaxRate: 0.07,
   /** 均等割（資本金1,000万以下・従業員50人以下の最低区分） */
   perCapitaLevy: 70_000,
 
